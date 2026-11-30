@@ -69,8 +69,8 @@ def Menu():
       Ajouter()
       break
         
+print("samtest")
 Menu()
-
 
 
 
