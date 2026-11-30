@@ -53,13 +53,24 @@ def Ajouter():
          }
         tache.append(taches)
         break
+    print(tache)
 def Menu():
     print("1. Ajouter une tâche")
     print("2. Afficher les tâches")
-    print("3. Quitter")
+    print("3.Rechercher une tâche")
+    print("4. Modifier une tâche")
+    print("5. Metre à jour le statut d'une tâche")
+    print("6. Supprimer une tâche")
+    print("7. Afficher un résumé des tâches")
+    print("8. Quitter")
     choix = input("Choisissez une option : ")
     if choix == "1":
      while True:
       Ajouter()
+      break
         
 Menu()
+
+
+
+
