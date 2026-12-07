@@ -202,6 +202,8 @@ while True:
     choix = input("Choisissez une option : ")
     if choix == "1":
         Ajouter()
+    elif choix == "2":
+        afficher_taches(tache)
     elif choix == "3":
         Rechercher()
     elif choix == "4":
