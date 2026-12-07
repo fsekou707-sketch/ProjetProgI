@@ -41,7 +41,23 @@ def Ajouter():
           except ValueError:
               print("Format de date invalide. Veuillez entrer la date au format YYYY-MM-DD.")
               continue
-        statut = input("Entrez le statut : ")
+        while True:
+          print(f"    1. À faire ")
+          print(f"    2. En cours ")
+          print(f"    3. Terminée ")
+          statut = input("Entrez le statut : ")
+          if statut == "1":
+              statut = "À faire"
+              break
+          elif statut == "2":
+              statut = "En cours"
+              break
+          elif statut == "3":
+              statut = "Terminée"
+              break
+          else:
+              print("Option invalide.")
+              continue
         taches={
           "identifiant": identifiant,
           "titre": titre,
@@ -55,20 +71,15 @@ def Ajouter():
         break
     print(tache)
 def Menu():
+    print("===== MENU DE GESTION DES TÂCHES =====")
     print("1. Ajouter une tâche")
     print("2. Afficher les tâches")
-    print("3.Rechercher une tâche")
+    print("3. Rechercher une tâche")
     print("4. Modifier une tâche")
     print("5. Metre à jour le statut d'une tâche")
     print("6. Supprimer une tâche")
     print("7. Afficher un résumé des tâches")
     print("8. Quitter")
-    choix = input("Choisissez une option : ")
-    if choix == "1":
-     while True:
-      Ajouter()
-      break
-Menu()
 def afficher_taches(tache):
    print("____Listes des taches___")
    if len(tache)==0:
@@ -77,4 +88,122 @@ def afficher_taches(tache):
       for cle,valeur in tache.items():
          print(cle,":",valeur)   
 
+def Rechercher():
+    mot_cle = input("Entrez un mot-clé à rechercher : ").strip().lower()
+
+    if not mot_cle:
+        print("Veuillez entrer un mot-clé.")
+        return
+
+    resultat = []
+
+    for taches in tache:
+        if (mot_cle in taches["titre"].lower() or
+            mot_cle in taches["Description"].lower()):
+            resultat.append(taches)
+
+    if len(resultat) == 0:
+        print("Aucune tâche trouvée.")
+    else:
+        print("\n===== RÉSULTAT DE LA RECHERCHE =====")
+        for taches in resultat:
+            print("-----------------------------")
+            print("Identifiant :", taches["identifiant"])
+            print("Titre :", taches["titre"])
+            print("Description :", taches["Description"])
+            print("Responsable :", taches["responsable"])
+            print("Priorité :", taches["priorite"])
+            print("Date limite :", taches["date_fin"])
+            print("Statut :", taches["statut"])
+        print("-----------------------------")
+
+def Modifier():
+    identifiant = input("Entrez l'identifiant de la tâche à modifier : ").strip()
+
+    for taches in tache:
+        if taches["identifiant"] == identifiant:
+
+            print("\n===== MODIFICATION DE LA TÂCHE =====")
+            print("Laissez vide si vous souhaitez conserver l'information actuelle.")
+
+            titre = input("Nouveau titre (" + taches["titre"] + ") : ")
+            if titre.strip():
+                taches["titre"] = titre
+
+            description = input("Nouvelle description (" + taches["Description"] + ") : ")
+            if description.strip():
+                taches["Description"] = description
+
+            responsable = input("Nouveau responsable (" + taches["responsable"] + ") : ")
+            if responsable.strip():
+                taches["responsable"] = responsable
+
+            while True:
+                print("\nPriorité actuelle :", taches["priorite"])
+                print("a. Faible")
+                print("b. Moyenne")
+                print("c. Élevée")
+                priorite = input("Nouvelle priorité (Entrée pour conserver) : ").lower().strip()
+
+                if priorite == "":
+                    break
+                elif priorite == "a":
+                    taches["priorite"] = "faible"
+                    break
+                elif priorite == "b":
+                    taches["priorite"] = "moyenne"
+                    break
+                elif priorite == "c":
+                    taches["priorite"] = "élevée"
+                    break
+                else:
+                    print("Option invalide. Réessayez.")
+
+            while True:
+                date_fin = input("Nouvelle date limite (YYYY-MM-DD, Entrée pour conserver) : ").strip()
+
+                if date_fin == "":
+                    break
+
+                try:
+                    taches["date_fin"] = datetime.datetime.strptime(date_fin, "%Y-%m-%d").date()
+                    break
+                except ValueError:
+                    print("Date invalide. Utilisez le format YYYY-MM-DD.")
+
+            while True:
+                print("\nStatut actuel :", taches["statut"])
+                print("   1. À faire")
+                print("   2. En cours")
+                print("3. Terminée")
+                statut = input("Nouveau statut (Entrée pour conserver) : ").strip()
+
+                if statut == "":
+                    break
+                elif statut == "1":
+                    taches["statut"] = "À faire"
+                    break
+                elif statut == "2":
+                    taches["statut"] = "En cours"
+                    break
+                elif statut == "3":
+                    taches["statut"] = "Terminée"
+                    break
+                else:
+                    print("Option invalide. Réessayez.")
+
+            print("\nLa tâche a été modifiée avec succès !")
+            return
+
+    print("Aucune tâche trouvée avec cet identifiant.")
+
+while True:
+    Menu()
+    choix = input("Choisissez une option : ")
+    if choix == "1":
+        Ajouter()
+    elif choix == "3":
+        Rechercher()
+    elif choix == "4":
+        Modifier()
 
