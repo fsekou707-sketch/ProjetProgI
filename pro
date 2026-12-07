@@ -68,9 +68,13 @@ def Menu():
      while True:
       Ajouter()
       break
-        
-print("samtest")
 Menu()
-
+def afficher_taches(tache):
+   print("____Listes des taches___")
+   if len(tache)==0:
+      print("Aucune taches enregistrer")
+   else:
+      for cle,valeur in tache.items():
+         print(cle,":",valeur)   
 
 
