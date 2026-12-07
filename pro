@@ -86,7 +86,7 @@ def afficher_taches(tache):
       print("Aucune taches enregistrer")
    else:
       for cle,valeur in tache.items():
-         print(cle,":",valeur)   
+         print(f"{cle}: {valeur}")
 
 def Rechercher():
     mot_cle = input("Entrez un mot-clé à rechercher : ").strip().lower()
