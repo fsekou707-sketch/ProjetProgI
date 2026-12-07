@@ -41,7 +41,23 @@ def Ajouter():
           except ValueError:
               print("Format de date invalide. Veuillez entrer la date au format YYYY-MM-DD.")
               continue
-        statut = input("Entrez le statut : ")
+        while True:
+          print(f"    1. À faire ")
+          print(f"    2. En cours ")
+          print(f"    3. Terminée ")
+          statut = input("Entrez le statut : ")
+          if statut == "1":
+              statut = "À faire"
+              break
+          elif statut == "2":
+              statut = "En cours"
+              break
+          elif statut == "3":
+              statut = "Terminée"
+              break
+          else:
+              print("Option invalide.")
+              continue
         taches={
           "identifiant": identifiant,
           "titre": titre,
@@ -55,21 +71,16 @@ def Ajouter():
         break
     print(tache)
 def Menu():
+    print("===== MENU DE GESTION DES TÂCHES =====")
     print("1. Ajouter une tâche")
     print("2. Afficher les tâches")
-    print("3.Rechercher une tâche")
+    print("3. Rechercher une tâche")
     print("4. Modifier une tâche")
     print("5. Metre à jour le statut d'une tâche")
     print("6. Supprimer une tâche")
     print("7. Afficher un résumé des tâches")
     print("8. Quitter")
-    choix = input("Choisissez une option : ")
-    if choix == "1":
-     while True:
-      Ajouter()
-      break
-        
-print("samtest")
+    
 Menu()
 
 def Rechercher():
@@ -157,8 +168,8 @@ def Modifier():
 
             while True:
                 print("\nStatut actuel :", taches["statut"])
-                print("1. À faire")
-                print("2. En cours")
+                print("   1. À faire")
+                print("   2. En cours")
                 print("3. Terminée")
                 statut = input("Nouveau statut (Entrée pour conserver) : ").strip()
 
@@ -181,5 +192,12 @@ def Modifier():
 
     print("Aucune tâche trouvée avec cet identifiant.")
 
-
+while True:
+    choix = input("Choisissez une option : ")
+    if choix == "1":
+        Ajouter()
+    elif choix == "3":
+        Rechercher()
+    elif choix == "4":
+        Modifier()
 
