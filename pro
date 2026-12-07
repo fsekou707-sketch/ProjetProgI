@@ -68,8 +68,12 @@ def Menu():
      while True:
       Ajouter()
       break
+<<<<<<< Updated upstream
         
 print("samtest")
+=======
+    
+>>>>>>> Stashed changes
 Menu()
 
 
