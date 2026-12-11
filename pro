@@ -69,7 +69,6 @@ def Ajouter():
          }
         tache.append(taches)
         break
-    print(tache)
 def Menu():
     print("===== MENU DE GESTION DES TÂCHES =====")
     print("1. Ajouter une tâche")
@@ -83,11 +82,18 @@ def Menu():
     
 def afficher_taches(tache):
    print("____Listes des taches___")
-   if len(tache)==0:
+   if not tache:
       print("Aucune taches enregistrer")
    else:
-      for cle,valeur in tache.items():
-         print(f"{cle}: {valeur}")
+      for taches in tache:
+         print("-----------------------------")
+         print("Identifiant :", taches["identifiant"])
+         print("Titre :", taches["titre"])
+         print("Description :", taches["Description"])
+         print("Responsable :", taches["responsable"])
+         print("Priorité :", taches["priorite"])
+         print("Date limite :", taches["date_fin"])
+         print("Statut :", taches["statut"])
 
 def Rechercher():
     mot_cle = input("Entrez un mot-clé à rechercher : ").strip().lower()
@@ -204,7 +210,7 @@ while True:
     if choix == "1":
         Ajouter()
     elif choix == "2":
-        afficher_taches(afficher_taches)
+        afficher_taches(tache)
     elif choix == "3":
         Rechercher()
     elif choix == "4":
