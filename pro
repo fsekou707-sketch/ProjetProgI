@@ -1,5 +1,6 @@
 import datetime
-tache=[]
+tache=[]    
+
 def Ajouter():
     while True:
         identifiant = input("Entrez l'identifiant : ").strip()
@@ -204,6 +205,61 @@ def Modifier():
 
     print("Aucune tâche trouvée avec cet identifiant.")
 
+def ModifStatut():
+    print("Liste des taches:")
+    for taches in tache:
+        print(tache)
+
+    identifiant : str
+    identifiant = input("Entrez l'identifiant : ").strip()
+
+    if not (identifiant and identifiant.isdigit()):
+        print("Identifiant invalide.")
+        return
+
+    if any(taches["identifiant"] == identifiant for taches in tache):
+        for taches in tache:
+            if taches["identifiant"] == identifiant:   
+                while True:
+                    statut = input('Veuillez entrez le statut de la tache:\na = "À faire"\nb = "En cours"\nc = "Terminée"\n')
+
+                    if statut == "a":
+                        taches["statut"] = "À faire"
+                        break
+                    elif statut == "b":
+                        taches["statut"] = "En cours"          
+                        break         
+                    elif statut == "c":
+                        taches["statut"] = "Terminée"
+                        break
+                    else:
+                        print("Option invalide, veuillez réessayez.")
+
+                print("Tache modifiée avec succès.")
+    else:
+        print("Aucune tâche trouvée avec cet identifiant.")
+
+def SupprimerTache():
+    print("Liste des taches:")
+
+    for taches in tache:
+        print(tache)
+        
+    identifiant : str
+    identifiant = input("Entrez l'identifiant : ").strip()
+        
+    if not (identifiant and identifiant.isdigit()):
+        print("Identifiant invalide.")
+        
+    if any(taches["identifiant"] == identifiant for taches in tache):
+        for taches in tache:
+            if taches["identifiant"] == identifiant: 
+                tache.remove(taches)
+                print("Tache supprimée avec succès")
+                return
+    else:
+        print("Aucune tâche trouvée avec cet identifiant.")  
+
 while True:
     Menu()
     choix = input("Choisissez une option : ")
@@ -215,8 +271,10 @@ while True:
         Rechercher()
     elif choix == "4":
         Modifier()
+    elif choix == "5":
+        ModifStatut()
+    elif choix == "6":
+        SupprimerTache()
     elif choix == "8":
         print("Au revoir !")
         break
-
-
