@@ -275,6 +275,7 @@ while True:
         ModifStatut()
     elif choix == "6":
         SupprimerTache()
+    elif choix == "7":
     elif choix == "8":
         print("Au revoir !")
         break
