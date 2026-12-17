@@ -82,7 +82,7 @@ def Menu():
     print("5. Metre à jour le statut d'une tâche")
     print("6. Supprimer une tâche")
     print("7. Afficher un résumé des tâches")
-    print("8. Quitter")
+    print("0. Quitter")
     print("=========================================")
 def afficher_taches(tache):
    print("____Listes des taches___")
@@ -300,6 +300,6 @@ while True:
         SupprimerTache()
     elif choix == "7":
         afficher_resume()
-    elif choix == "8":
+    elif choix == "0":
         print("Au revoir !")
         break
