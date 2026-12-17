@@ -211,7 +211,7 @@ def Modifier():
 def MettreÀJour():
     print("Liste des taches:")
     for taches in tache:
-        print(tache)
+        print(F"Identifiant: {taches['identifiant']}, Titre: {taches['titre']}, Statut: {taches['statut']}, Responsable: {taches['responsable']}, Priorité: {taches['priorite']}, Date limite: {taches['date_fin']}")
 
     identifiant : str
     identifiant = input("Entrez l'identifiant : ").strip()
@@ -224,7 +224,11 @@ def MettreÀJour():
         for taches in tache:
             if taches["identifiant"] == identifiant:   
                 while True:
-                    statut = input('Veuillez entrez le statut de la tache:\na = "À faire"\nb = "En cours"\nc = "Terminée"\n')
+                    Print("\nStatut actuel :", taches["statut"])
+                    print("   a. À faire")
+                    print("   b. En cours")
+                    print("   c. Terminée")
+                    statut = input("Veuillez entrez le statut de la tache (a = 'À faire', b = 'En cours', c = 'Terminée') : ")
 
                     if statut.lower() == "a":
                         taches["statut"] = "À faire"
@@ -246,7 +250,7 @@ def SupprimerTache():
     print("Liste des taches:")
 
     for taches in tache:
-        print(tache)
+        print(F"Identifiant: {taches['identifiant']}, Titre: {taches['titre']}, Statut: {taches['statut']}, Responsable: {taches['responsable']},priorité: {taches['priorite']}, Date limite: {taches['date_fin']}")
         
     identifiant : str
     identifiant = input("Entrez l'identifiant : ").strip()
