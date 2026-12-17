@@ -69,9 +69,12 @@ def Ajouter():
           "statut": statut
          }
         tache.append(taches)
+        print("Tache ajoutée avec succès !")
         break
 def Menu():
-    print("===== MENU DE GESTION DES TÂCHES =====")
+    print("=========================================")
+    print("        Gestionnaire de Tâches           ")
+    print("=========================================")
     print("1. Ajouter une tâche")
     print("2. Afficher les tâches")
     print("3. Rechercher une tâche")
@@ -80,7 +83,7 @@ def Menu():
     print("6. Supprimer une tâche")
     print("7. Afficher un résumé des tâches")
     print("8. Quitter")
-    
+    print("=========================================")
 def afficher_taches(tache):
    print("____Listes des taches___")
    if not tache:
@@ -205,7 +208,7 @@ def Modifier():
 
     print("Aucune tâche trouvée avec cet identifiant.")
 
-def ModifStatut():
+def MettreÀJour():
     print("Liste des taches:")
     for taches in tache:
         print(tache)
@@ -223,13 +226,13 @@ def ModifStatut():
                 while True:
                     statut = input('Veuillez entrez le statut de la tache:\na = "À faire"\nb = "En cours"\nc = "Terminée"\n')
 
-                    if statut == "a":
+                    if statut.lower() == "a":
                         taches["statut"] = "À faire"
                         break
-                    elif statut == "b":
+                    elif statut.lower() == "b":
                         taches["statut"] = "En cours"          
                         break         
-                    elif statut == "c":
+                    elif statut.lower() == "c":
                         taches["statut"] = "Terminée"
                         break
                     else:
@@ -259,7 +262,24 @@ def SupprimerTache():
                 return
     else:
         print("Aucune tâche trouvée avec cet identifiant.")  
+def afficher_resume():
+    total_taches = len(tache)
+    taches_a_faire = 0
+    taches_en_cours = 0
+    taches_terminees = 0
+    for t in tache:
+        if t["statut"] == "À faire":
+            taches_a_faire += 1
+        elif t["statut"] == "En cours":
+            taches_en_cours += 1
+        elif t["statut"] == "Terminée":
+            taches_terminees += 1
 
+    print("\n===== RÉSUMÉ DES TÂCHES =====")
+    print(f"Total des tâches : {total_taches}")
+    print(f"Tâches à faire : {taches_a_faire}")
+    print(f"Tâches en cours : {taches_en_cours}")
+    print(f"Tâches terminées : {taches_terminees}")
 while True:
     Menu()
     choix = input("Choisissez une option : ")
@@ -272,10 +292,11 @@ while True:
     elif choix == "4":
         Modifier()
     elif choix == "5":
-        ModifStatut()
+        MettreÀJour()
     elif choix == "6":
         SupprimerTache()
     elif choix == "7":
+        afficher_resume()
     elif choix == "8":
         print("Au revoir !")
         break
