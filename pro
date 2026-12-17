@@ -224,7 +224,7 @@ def MettreÀJour():
         for taches in tache:
             if taches["identifiant"] == identifiant:   
                 while True:
-                    Print("\nStatut actuel :", taches["statut"])
+                    print("\nStatut actuel :", taches["statut"])
                     print("   a. À faire")
                     print("   b. En cours")
                     print("   c. Terminée")
