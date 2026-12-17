@@ -248,24 +248,22 @@ def MettreÀJour():
 
 def SupprimerTache():
     print("Liste des taches:")
-    while True:
-     for taches in tache:
+    for taches in tache:
         print(F"Identifiant: {taches['identifiant']}, Titre: {taches['titre']}, Statut: {taches['statut']}, Responsable: {taches['responsable']},priorité: {taches['priorite']}, Date limite: {taches['date_fin']}")
         
-     identifiant : str
-     identifiant = input("Entrez l'identifiant : ").strip()
+    identifiant : str
+    identifiant = input("Entrez l'identifiant : ").strip()
         
-     if not (identifiant and identifiant.isdigit()):
+    if not (identifiant and identifiant.isdigit()):
         print("Identifiant invalide.")
-        continue
-     if any(taches["identifiant"] == identifiant for taches in tache):
+    if any(taches["identifiant"] == identifiant for taches in tache):
         for taches in tache:
             if taches["identifiant"] == identifiant: 
                 tache.remove(taches)
                 print("Tache supprimée avec succès")
                 return
-                break
-     else:
+    
+    else:
         print("Aucune tâche trouvée avec cet identifiant.")  
 def afficher_resume():
     total_taches = len(tache)
